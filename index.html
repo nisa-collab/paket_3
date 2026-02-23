@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Family Bakery | 8 Koleksi Artisan Terbaik</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --warm-white: #faf7f2;
+            --bakery-gold: #d4a373;
+            --crust-brown: #6b4423;
+            --soft-cream: #f2e9e4;
+            --dark-oak: #403d39;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; background-color: var(--warm-white); color: var(--dark-oak); line-height: 1.7; overflow-x: hidden; }
+        
+        h1, h2, h3 { font-family: 'Cormorant Garamond', serif; font-weight: 700; }
+
+        /* --- Navigation --- */
+        nav {
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(250, 247, 242, 0.98);
+            position: sticky;
+            top: 0; z-index: 1000;
+            border-bottom: 1px solid rgba(107, 68, 35, 0.1);
+        }
+        .logo { font-size: 1.6rem; color: var(--crust-brown); letter-spacing: 2px; font-weight: bold; }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            padding: 0 8%;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('https://images.unsplash.com/photo-1517433670267-08bbd4be890f?auto=format&fit=crop&w=1600');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            justify-content: center;
+        }
+        .hero h1 { font-size: 4rem; margin-bottom: 15px; }
+
+        /* --- Product Showcase (8 Items) --- */
+        .product-section { padding: 80px 8%; background: white; }
+        .section-title { text-align: center; margin-bottom: 50px; }
+        .section-title h2 { font-size: 3rem; color: var(--crust-brown); }
+        .section-title p { color: var(--bakery-gold); letter-spacing: 3px; font-weight: 600; font-size: 0.9rem; }
+
+        .bakery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr); /* 4 kolom untuk tampilan desktop */
+            gap: 20px;
+        }
+
+        .bakery-card {
+            position: relative;
+            height: 350px;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .bakery-card img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .bakery-card:hover img { transform: scale(1.1); }
+
+        .bakery-overlay {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            background: linear-gradient(transparent, rgba(107, 68, 35, 0.9));
+            padding: 25px 15px; color: white;
+            text-align: center;
+        }
+        .bakery-overlay h3 { font-size: 1.5rem; margin-bottom: 5px; }
+        .bakery-overlay span { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.8; }
+
+        /* --- CTA WhatsApp --- */
+        .order-section {
+            padding: 100px 8%;
+            text-align: center;
+            background-color: var(--dark-oak);
+            color: var(--warm-white);
+        }
+        .price-tag { 
+            font-size: 3.5rem; 
+            font-family: 'Cormorant Garamond'; 
+            color: var(--bakery-gold); 
+            display: block; 
+            margin: 20px 0;
+            font-weight: bold;
+        }
+        
+        .btn-whatsapp {
+            background: #25d366;
+            color: white;
+            padding: 20px 50px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            transition: 0.3s;
+            letter-spacing: 1px;
+            border-radius: 4px;
+        }
+        .btn-whatsapp:hover { background: #128c7e; transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+
+        footer { padding: 40px 8%; background: var(--warm-white); text-align: center; border-top: 1px solid #ddd; font-size: 0.9rem; }
+
+        /* --- Responsive Layout --- */
+        @media (max-width: 1200px) {
+            .bakery-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .bakery-grid { grid-template-columns: repeat(2, 1fr); }
+            .hero h1 { font-size: 2.5rem; }
+            .hero { height: 50vh; }
+        }
+        @media (max-width: 480px) {
+            .bakery-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">FAMILY BAKERY</div>
+        <div style="font-weight: 600; color: var(--bakery-gold);">PRODUKTIF & PROFESIONAL</div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <p style="letter-spacing: 4px;">PREMIUM QUALITY</p>
+            <h1>Freshly Baked Daily</h1>
+            <p>Membangun Ekonomi Keluarga Dari Aroma Dapur Sendiri</p>
+        </div>
+    </section>
+
+    <section class="product-section">
+        <div class="section-title">
+            <p>OUR SIGNATURE</p>
+            <h2>8 Produk Unggulan</h2>
+        </div>
+
+        <div class="bakery-grid">
+            <div class="bakery-card">
+                <img src="kue9.png" alt="Artisan Sourdough">
+                <div class="bakery-overlay">
+                    <span>Artisan</span>
+                    <h3>Sourdough</h3>
+                </div>
+            </div>
+            <div class="bakery-card">
+                <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=500" alt="Butter Croissant">
+                <div class="bakery-overlay">
+                    <span>Classic French</span>
+                    <h3>Butter Croissant</h3>
+                </div>
+            </div>
+            <div class="bakery-card">
+                <img src="https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=500" alt="Cinnamon Roll">
+                <div class="bakery-overlay">
+                    <span>Sweet & Spice</span>
+                    <h3>Cinnamon Roll</h3>
+                </div>
+            </div>
+            <div class="bakery-card">
+                <img src="https://images.unsplash.com/photo-1597079910443-60c43fc4f729?auto=format&fit=crop&w=500" alt="Baguette">
+                <div class="bakery-overlay">
+                    <span>Traditional</span>
+                    <h3>French Baguette</h3>
+                </div>
+            </div>
+            <div class="bakery-card">
+                <img src="https://images.unsplash.com/photo-1608198093002-ad4e005484ec?auto=format&fit=crop&w=500" alt="Fruit Danish">
+                <div class="bakery-overlay">
+                    <span>Fresh Fruit</span>
+                    <h3>Berry Danish</h3>
+                </div>
+            </div>
+            <div class="bakery-card">
+                <img src="https://images.unsplash.com/photo-1549931319-a545dcf3bc73?auto=format&fit=crop&w=500" alt="Brioche">
+                <div class="bakery-overlay">
+                    <span>Soft & Rich</span>
+                    <h3>Choco Brioche</h3>
+                </div>
+            </div>
+            <div class="bakery-card">
+                <img src="https://images.unsplash.com/photo-1533782654613-826a072dd6f3?auto=format&fit=crop&w=500" alt="Whole Wheat">
+                <div class="bakery-overlay">
+                    <span>Healthy Choice</span>
+                    <h3>Whole Wheat</h3>
+                </div>
+            </div>
+            <div class="bakery-card">
+                <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=500" alt="Almond Croissant">
+                <div class="bakery-overlay">
+                    <span>Nutty Delight</span>
+                    <h3>Almond Flakes</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="order-section">
+        <h2>Miliki Paket Usaha Keluarga Produktif</h2>
+        <p>Paket lengkap bimbingan, resep rahasia, dan peralatan bakery standar profesional.</p>
+        <span class="price-tag">Rp800.000</span>
+        <a href="https://wa.me/6281234567890?text=Halo%20Family%20Bakery,%20saya%20tertarik%20paket%20usaha%20800rb" class="btn-whatsapp">
+            <i class="fab fa-whatsapp"></i> AMBIL PAKET USAHA SEKARANG
+        </a>
+    </section>
+
+    <footer>
+        <p><strong>Family Bakery Indonesia</strong> - Menumbuhkan Produktivitas dari Rumah.</p>
+        <p style="opacity: 0.6; margin-top: 10px;">&copy; 2026 Hak Cipta Dilindungi.</p>
+    </footer>
+
+</body>
+</html>
